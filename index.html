@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Lemon Millionaire</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg">
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="The Lemon Millionaire home">
+        <img class="brandMark" src="L1_01_grocery_store.png" alt="" aria-hidden="true" />
+        <div class="brandText">
+          <div class="brandName">The Lemon Millionaire</div>
+          <div class="brandTag">A short, story-led business game</div>
+        </div>
+      </a>
+
+      <nav class="topnav">
+        <a class="chip" href="lemon.html">Play</a>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <section class="card heroCard">
+        <div class="heroGrid">
+          <div>
+            <h1 class="heroTitle">Turn lemons into leverage.</h1>
+            <p class="heroSub">
+              Meet Eddie. Start with a humble stand, survive the weather,
+              ride weekly events, and choose your growth style: <b>Efficiency</b> or <b>Brand</b>.
+            </p>
+
+            <div class="heroBadges">
+              <div class="pill">~6–12 min demo</div>
+              <div class="pill">Daily → Weekly turns</div>
+              <div class="pill">Events + Achievements</div>
+            </div>
+
+            <div class="modalActions" style="margin-top:14px;">
+              <a class="modalBtn modalBtnPrimary" href="lemon.html" style="text-decoration:none; text-align:center;">
+                Start the Game
+              </a>
+              <a class="modalBtn" href="lemon.html#howto" style="text-decoration:none; text-align:center;">
+                How it Works
+              </a>
+            </div>
+
+            <div class="notice" style="margin-top:14px;">
+              <b>How it plays:</b> Build supplies → make & sell → react to weather/events →
+              unlock Level 2 → choose upgrades → reach the ending.
+            </div>
+          </div>
+
+          <div class="heroMedia" aria-hidden="true">
+            <img class="heroImg" src="L1_02_box_of_lemons.png" alt="" />
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="sectionTitle">What’s new in this build</h2>
+        <ul class="bullets">
+          <li><b>Weather</b> changes demand (sunny days sell more, rainy days sell less).</li>
+          <li><b>Weekly events</b> add spikes and setbacks (festivals, inspections, rivals).</li>
+          <li><b>Upgrade paths</b>: build a lean operation or a premium brand.</li>
+          <li><b>Achievements</b> provide goals beyond money.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Safety for any filenames with spaces (if used later)
+    const img = document.querySelector(".brandMark");
+    if (img) img.src = encodeURI(img.getAttribute("src"));
+  </script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Lemon Millionaire — Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg">
+  <div class="app gameWrap">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="The Lemon Millionaire home">
+        <img class="brandMark" src="L1_01_grocery_store.png" alt="" aria-hidden="true" />
+        <div class="brandText">
+          <div class="brandName">The Lemon Millionaire</div>
+          <div id="brandTag" class="brandTag">Level 1 • Daily Turns</div>
+        </div>
+      </a>
+
+      <nav class="topnav">
+        <button class="chip" id="btnHelp" type="button">Help</button>
+        <button class="chip" id="btnSettings" type="button">Settings</button>
+        <button class="chip" id="btnReset" type="button">Reset</button>
+      </nav>
+    </header>
+
+    <main class="wrap">
+      <!-- Story -->
+      <section class="card storyCard" aria-label="Story">
+        <div class="storyMedia">
+          <img id="storyImg" class="storyImg" src="L1_01_grocery_store.png" alt="Story scene" />
+        </div>
+        <div class="storyText">
+          <div class="storyTitleRow">
+            <h2 id="storyTitle" class="storyTitle">Eddie and the Lemons</h2>
+            <div id="storyBadge" class="storyBadge">Day 1</div>
+          </div>
+
+          <p id="storyCaption" class="storyCaption">
+            Eddie pauses outside the grocery store. The lemons look like possibility.
+          </p>
+
+          <div class="storyMeta">
+            <div class="metaRow">
+              <div class="metaChip" id="weatherChip">Weather: —</div>
+              <div class="metaChip" id="eventChip">Event: —</div>
+            </div>
+            <div id="dialogueBox" class="dialogue">
+              <div class="dialogueName" id="dialogueName">Eddie</div>
+              <div class="dialogueLine" id="dialogueLine">“Start small. Learn fast.”</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dashboard -->
+      <section class="card dashCard" aria-label="Dashboard">
+        <div class="dashTop">
+          <h2 class="sectionTitle">Dashboard</h2>
+          <div class="muted" id="goalLine">Goal: reach $1,000 to unlock Level 2.</div>
+        </div>
+
+        <div class="dashGrid" style="margin-top:10px;">
+          <div class="stat">
+            <div class="statLabel">Money</div>
+            <div id="statMoney" class="statValue">$0.00</div>
+          </div>
+
+          <div class="stat">
+            <div class="statLabel">Time</div>
+            <div id="statTime" class="statValue">Day 1</div>
+          </div>
+
+          <div class="stat">
+            <div class="statLabel">Bottle Price</div>
+            <div id="statPrice" class="statValue">$2.00</div>
+          </div>
+
+          <div class="stat">
+            <div class="statLabel">Demand</div>
+            <div id="statDemand" class="statValue">100%</div>
+          </div>
+        </div>
+
+        <div class="miniGrid">
+          <div class="mini">
+            <div class="miniLabel">Lemons</div>
+            <div id="statLemons" class="miniValue">0</div>
+          </div>
+          <div class="mini">
+            <div class="miniLabel">Sugar (kg)</div>
+            <div id="statSugar" class="miniValue">0.00</div>
+          </div>
+          <div class="mini">
+            <div class="miniLabel">Empty Bottles</div>
+            <div id="statBottles" class="miniValue">0</div>
+          </div>
+          <div class="mini">
+            <div class="miniLabel">Ready to Sell</div>
+            <div id="statReady" class="miniValue">0</div>
+          </div>
+        </div>
+
+        <div id="dashNotice" class="notice">
+          Tip: Weather changes demand. Events can boost or hurt a day/week.
+        </div>
+      </section>
+
+      <!-- Upgrades / Path (Level 2 visible) -->
+      <section class="card" aria-label="Growth Path">
+        <div class="logHead">
+          <h2 class="sectionTitle">Growth Path</h2>
+          <div class="muted">Choose your style in Level 2</div>
+        </div>
+        <div class="pathGrid" style="margin-top:10px;">
+          <div class="pathCard">
+            <div class="pathTitle">⚙ Efficiency</div>
+            <div class="muted">Lower cost + higher capacity.</div>
+            <ul class="bullets tight">
+              <li>Better equipment</li>
+              <li>Faster output</li>
+              <li>Less waste</li>
+            </ul>
+          </div>
+          <div class="pathCard">
+            <div class="pathTitle">🏷 Brand</div>
+            <div class="muted">Higher price + stronger demand.</div>
+            <ul class="bullets tight">
+              <li>Labels & packaging</li>
+              <li>Marketing pushes</li>
+              <li>Premium pricing</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Log -->
+      <section class="card logCard" aria-label="Log">
+        <div class="logHead">
+          <h2 class="sectionTitle">Activity</h2>
+          <div class="muted">Short, satisfying loop</div>
+        </div>
+        <div id="logBox" class="logBox" aria-live="polite"></div>
+      </section>
+
+      <!-- How-to -->
+      <section class="card howCard" id="howto" aria-label="How it works">
+        <h2 class="sectionTitle">How it works</h2>
+        <ul class="bullets">
+          <li><b>Level 1:</b> Buy → Make → Sell → Next Day (weather modifies demand)</li>
+          <li><b>Level 2:</b> Run Week → choose upgrades (events hit each week)</li>
+          <li><b>Win:</b> Reach the ending goal. Achievements are optional flex.</li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Dock: Level 1 -->
+    <div class="dock" id="dockL1" aria-label="Actions (Level 1)">
+      <div class="dockRow">
+        <button class="btnDock btnPrimary" id="btnBuy" type="button">Buy</button>
+        <button class="btnDock" id="btnMake" type="button">Make</button>
+        <button class="btnDock" id="btnSell" type="button">Sell</button>
+        <button class="btnDock" id="btnNext" type="button">Next Day</button>
+      </div>
+      <div class="dockRow dockRowSecondary">
+        <button class="btnDock" id="btnTrolley" type="button">Buy Trolley (+cap)</button>
+        <button class="btnDock" id="btnCart" type="button">Buy Cart (Level Up)</button>
+      </div>
+    </div>
+
+    <!-- Dock: Level 2 -->
+    <div class="dock" id="dockL2" aria-label="Actions (Level 2)" hidden>
+      <div class="dockRow">
+        <button class="btnDock btnPrimary" id="btnRunWeek" type="button">Run Week</button>
+        <button class="btnDock" id="btnPath" type="button">Choose Path</button>
+        <button class="btnDock" id="btnShop" type="button">Shop</button>
+      </div>
+      <div class="dockRow dockRowSecondary">
+        <button class="btnDock" id="btnUpgradeA" type="button">Efficiency Upgrade</button>
+        <button class="btnDock" id="btnUpgradeB" type="button">Brand Upgrade</button>
+        <button class="btnDock" id="btnEnd" type="button">Finish</button>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal" hidden>
+      <div class="modalBackdrop" id="modalBackdrop" aria-hidden="true"></div>
+      <div class="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modalTop">
+          <h3 class="modalTitle" id="modalTitle">Modal</h3>
+          <button class="chip" id="btnModalClose" type="button">Close</button>
+        </div>
+        <div class="modalBody" id="modalBody"></div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" hidden>
+      <div class="toastInner">
+        <div class="toastTitle" id="toastTitle">Achievement</div>
+        <div class="toastBody" id="toastBody">Unlocked!</div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </div>
+</body>
+</html>
